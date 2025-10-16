@@ -7,6 +7,7 @@ export type User = {
   phone: string;
   website: string;
   company: Company;
+  image: string;
 };
 
 export type Address = {
@@ -15,6 +16,7 @@ export type Address = {
   city: string;
   zipcode: string;
   geo: Geo;
+  state: string;
 };
 
 export type Company = {
