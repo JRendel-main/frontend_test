@@ -10,7 +10,7 @@ import {
 } from "react-icons/fa6";
 
 import Modal from "./modal";
-
+import Image from "next/image";
 import { User } from "./types/user";
 
 export type GalleryProps = {
@@ -46,12 +46,7 @@ const Gallery = ({ users }: GalleryProps) => {
             onClick={() => handleModalOpen(user.id)}
           >
             <div className="body">
-              <Avatar
-                size={96}
-                name={user.name}
-                variant="marble"
-                colors={["#92A1C6", "#146A7C", "#F0AB3D", "#C271B4", "#C20D90"]}
-              />
+              <img src={user.image} alt={user.name} width={96} height={96} />
             </div>
             <div className="info">
               <div className="name">{user.name}</div>
@@ -77,7 +72,7 @@ const Gallery = ({ users }: GalleryProps) => {
                   <div className="avatar">
                     <Avatar
                       size={240}
-                      name={selectedUser.name}
+                      name={selectedUser.username}
                       variant="marble"
                       colors={[
                         "#92A1C6",
@@ -93,7 +88,9 @@ const Gallery = ({ users }: GalleryProps) => {
                   </div>
                   <div className="field">
                     <FaLocationDot className="icon" />
-                    <div className="data">{`${selectedUser.address.street}, ${selectedUser.address.suite}, ${selectedUser.address.city}`}</div>
+                    <div className="data">
+                      {selectedUser.address.city}, {selectedUser.address.state}
+                    </div>
                   </div>
                   <div className="field">
                     <FaPhone className="icon" />
