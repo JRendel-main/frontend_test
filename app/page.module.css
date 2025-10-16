@@ -3,8 +3,14 @@
   flex-direction: column;
   justify-content: space-between;
   align-items: center;
-  padding: 6rem;
+  padding: 1rem;
   min-height: 100vh;
+}
+
+@media screen and (max-width: 700px) {
+  .main {
+    padding: 1rem;
+  }
 }
 
 .description {

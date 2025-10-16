@@ -3,13 +3,18 @@
 
   > .items {
     display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-columns: 1fr 1fr;
     grid-template-rows: auto;
     grid-gap: 16px;
 
     @media screen and (max-width: 480px) {
       grid-template-columns: 1fr;
     }
+
+    @media screen and (min-width: 1024px) {
+      grid-template-columns: 1fr 1fr 1fr;
+    }
+
   }
 
   > .heading + .items {
